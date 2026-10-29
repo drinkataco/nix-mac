@@ -61,7 +61,6 @@
       "google-chrome"
 
       # Productivity and communication
-      "chatgpt"
       "claude"
       "claude-code"
       "google-drive"
