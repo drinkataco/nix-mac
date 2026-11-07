@@ -34,6 +34,7 @@
       "pcsx2"
       "retroarch"
       "steam"
+      "tinymediamanager"
     ];
 
     # Remove old Homebrew downloads, caches, and unneeded app bundles on rebuild
