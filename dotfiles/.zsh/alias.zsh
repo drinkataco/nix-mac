@@ -15,8 +15,9 @@ alias t='tmux'
 alias v='nvim'
 
 # Claude models
-alias sonnet='claude --model sonnet'
+alias fable='claude --model fable'
 alias haiku='claude --model haiku'
+alias sonnet='claude --model sonnet'
 alias opus='claude --model opus'
 
 # Nice helpers
