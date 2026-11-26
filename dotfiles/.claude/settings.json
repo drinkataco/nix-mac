@@ -57,6 +57,7 @@
   "statusLine": {
     "type": "command",
     "command": "~/.claude/scripts/statusline.sh",
+    "refreshInterval": 1,
     "hideVimModeIndicator": true
   },
   "skipAutoPermissionPrompt": true
