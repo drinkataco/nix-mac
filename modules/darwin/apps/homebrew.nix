@@ -74,6 +74,7 @@
       "flux-app"
       "keepassxc"
       "little-snitch"
+      "macwhisper"
       #"paragon-extfs"
       "protonvpn"
 
