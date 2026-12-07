@@ -113,7 +113,7 @@ in `flake.nix`.
 
 - `watts`: user `osh`, Apple Silicon (`aarch64-darwin`)
 - `work`: user `osh`, Apple Silicon (`aarch64-darwin`)
-- `chet`: user `chet`, Apple Silicon (`aarch64-darwin`), reuses the `work` config
+- `wal`: user `osh`, Apple Silicon (`aarch64-darwin`), reuses the `work` config
 
 ## Dotfiles and core setup
 

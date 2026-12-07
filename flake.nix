@@ -39,8 +39,8 @@
           system = "aarch64-darwin";
         };
 
-        chet = {
-          username = "chet";
+        wal = {
+          username = "osh";
           system = "aarch64-darwin";
         };
       };
