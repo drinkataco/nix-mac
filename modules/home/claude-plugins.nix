@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   marketplaces = [
     "max-sixty/worktrunk"
@@ -12,6 +12,8 @@ let
 in
 {
   home.activation.installClaudePlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    export PATH="${lib.makeBinPath [ pkgs.git ]}:$PATH:/usr/bin:/bin"
+
     if [ -x ${lib.escapeShellArg claude} ]; then
       marketplaces_file="$HOME/.claude/plugins/known_marketplaces.json"
       plugins_file="$HOME/.claude/plugins/installed_plugins.json"
