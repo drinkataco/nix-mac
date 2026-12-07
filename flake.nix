@@ -38,6 +38,11 @@
           username = "osh";
           system = "aarch64-darwin";
         };
+
+        chet = {
+          username = "chet";
+          system = "aarch64-darwin";
+        };
       };
     in
     {
