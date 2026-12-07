@@ -29,6 +29,8 @@ in
   ];
 
   home.stateVersion = "25.05";
+  # Home Manager master trails nixpkgs-unstable's release number between branch cuts.
+  home.enableNixpkgsReleaseCheck = false;
 
   programs.home-manager.enable = true;
   home.extraActivationPath = [ activationReadlink ];

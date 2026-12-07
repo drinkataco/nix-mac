@@ -47,7 +47,7 @@
     gh
     gnupg
     go
-    hadolint
+    # hadolint  # broken: spdx fails to build against current nixpkgs (Cabal-syntax bounds)
     google-cloud-sdk
     jq
     argocd
