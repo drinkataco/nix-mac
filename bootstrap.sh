@@ -5,7 +5,7 @@ set -euo pipefail
 readonly SCRIPT_PATH="${BASH_SOURCE[0]:-$0}"
 SCRIPT_DIR="$(cd "$(dirname "${SCRIPT_PATH}")" && pwd)"
 readonly SCRIPT_DIR
-readonly RAW_BASE_URL="${RAW_BASE_URL:-https://raw.githubusercontent.com/drinkataco/nix-mac/main/scripts}"
+readonly RAW_BASE_URL="${RAW_BASE_URL:-https://raw.githubusercontent.com/drinkataco/nix-mac/master/scripts}"
 readonly SHARED_CACHE_DIR="${TMPDIR:-/tmp}/nix-mac-bootstrap"
 readonly SHARED_PATH="${SHARED_CACHE_DIR}/_shared.sh"
 

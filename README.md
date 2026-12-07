@@ -22,7 +22,7 @@ The installer path follows the official macOS instructions from [nix.dev](https:
 
 ```bash
 curl -fsSL
-    https://raw.githubusercontent.com/drinkataco/nix-mac/main/bootstrap.sh \
+    https://raw.githubusercontent.com/drinkataco/nix-mac/master/bootstrap.sh \
     | bash
 ```
 
@@ -31,7 +31,7 @@ running the script:
 
 ```bash
 BUILD_HOST=watts bash <(
-  curl -fsSL https://raw.githubusercontent.com/drinkataco/nix-mac/main/bootstrap.sh
+  curl -fsSL https://raw.githubusercontent.com/drinkataco/nix-mac/master/bootstrap.sh
 )
 ```
 
