@@ -34,7 +34,7 @@ install_nix() {
     return
   fi
 
-  if [[ -e /etc/nix/nix.conf || -e /etc/bashrc.backup-before-nix || -e /etc/zshrc.backup-before-nix || -d /nix ]]; then
+  if [[ "${FORCE_NIX:-}" != "1" ]] && [[ -e /etc/nix/nix.conf || -e /etc/bashrc.backup-before-nix || -e /etc/zshrc.backup-before-nix || -d /nix ]]; then
     err "Existing Nix install state detected. Use scripts/force-remove.sh before reinstalling."
   fi
 
