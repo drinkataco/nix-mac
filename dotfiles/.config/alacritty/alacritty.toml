@@ -5,8 +5,9 @@ live_config_reload = true
 program = "/bin/zsh"
 args = ["-l"]
 
-#[env]
-#TERM = "alacritty"
+[env]
+TERM = "alacritty"
+TERMINFO_DIRS = "/run/current-system/sw/share/terminfo"
 
 [font]
 size = 19
