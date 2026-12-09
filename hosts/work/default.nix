@@ -1,5 +1,6 @@
 {
   hostname,
+  lib,
   pkgs,
   username,
   ...
@@ -44,6 +45,11 @@
   uv = {
     # Upgrade during activation
     autoUpgrade = false;
+  # Appended after the shared dock apps
+  system.defaults.dock.persistent-apps = lib.mkAfter [
+    { app = "/Applications/Slack.app"; }
+  ];
+
   };
 
   # Host-specific Nix packages
