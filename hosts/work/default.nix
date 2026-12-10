@@ -20,9 +20,7 @@
 
   homebrew = {
     # Host specific caskses
-    casks = [
-      "malwarebytes"
-    ];
+    casks = [ ];
 
     # Remove old Homebrew downloads, caches, and unneeded app bundles on rebuild
     cleanUp = "zap";
