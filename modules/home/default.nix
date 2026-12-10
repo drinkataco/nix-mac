@@ -17,6 +17,7 @@ in
     ./gpg.nix
     ./herdr.nix
     ./krew.nix
+    ./media-keys.nix
     ./node.nix
     ./ssh.nix
     ./syncthing.nix
