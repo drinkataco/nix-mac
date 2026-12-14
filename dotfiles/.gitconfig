@@ -112,4 +112,4 @@
 # with includeIfs rules for work/personal #
 ###########################################
 [include]
-  path = ~/.gitlocalconfig
+  path = ~/.gitconfig.local
