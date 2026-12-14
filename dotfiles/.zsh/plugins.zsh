@@ -47,3 +47,7 @@ zvm_after_init_commands+=(init_fzf)
 
 # Disable the cursor style feature.
 ZVM_CURSOR_STYLE_ENABLED=false
+
+# WT
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
