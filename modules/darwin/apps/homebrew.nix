@@ -75,6 +75,7 @@
       "keepassxc"
       "little-snitch"
       "macwhisper"
+      "notunes" # Stops the play key launching Music; see modules/home/media-keys.nix
       #"paragon-extfs"
       "protonvpn"
 
