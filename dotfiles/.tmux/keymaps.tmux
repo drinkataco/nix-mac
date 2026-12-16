@@ -14,6 +14,9 @@ bind c new-window -c "#{pane_current_path}"
 bind-key -n C-S-Left swap-window -t -1
 bind-key -n C-S-Right swap-window -t +1
 
+# Rename window to current pane's git branch
+bind g run-shell 'b=$(git -C "#{pane_current_path}" branch --show-current 2>/dev/null); if [ -n "$b" ]; then tmux rename-window -t "#{window_id}" "${b#*/}"; else tmux display-message "Not on a git branch"; fi'
+
 # ==============================================
 # === SSH NESTING                            ===
 # ==============================================
