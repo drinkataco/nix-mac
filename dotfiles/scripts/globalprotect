@@ -1,29 +1,35 @@
 #!/usr/bin/env bash
 #
-# This is require by SiriusXM, but creates a daemon that will always keep the service running in the background
-# I don't like that.
-# Here's a script to allow this launcher to be enabled / disabled
+# GlobalProtect is required by SiriusXM, but its launch agents keep the service
+# running in the background permanently. This script enables / disables them.
 #
 # Usage:
 #   globalprotect disable # stop + disable
-#   globalprotect enable # re-enable
+#   globalprotect enable  # re-enable
 
 set -euo pipefail
 
 USER_ID=$(id -u)
+DOMAIN="gui/${USER_ID}"
+LABEL_PREFIX="com.paloaltonetworks.gp"
+AGENTS=(pangpa pangps)
 
 case "${1:-}" in
   disable)
     echo -e "\033[34mDisabling GlobalProtect services...\033[0m"
-    launchctl bootout gui/"${USER_ID}" /Library/LaunchAgents/com.paloaltonetworks.gp.pangpa.plist
-    launchctl disable gui/"${USER_ID}"/com.paloaltonetworks.gp.pangpa
-    echo -e "\033[32mGlobalProtect disabled."
+    for agent in "${AGENTS[@]}"; do
+      launchctl bootout "${DOMAIN}" "/Library/LaunchAgents/${LABEL_PREFIX}.${agent}.plist" 2>/dev/null || true
+      launchctl disable "${DOMAIN}/${LABEL_PREFIX}.${agent}"
+    done
+    echo -e "\033[32mGlobalProtect disabled.\033[0m"
     ;;
   enable)
     echo -e "\033[34mEnabling GlobalProtect services...\033[0m"
-    launchctl enable gui/"${USER_ID}"/com.paloaltonetworks.gp.pangpa
-    launchctl bootstrap gui/"${USER_ID}" /Library/LaunchAgents/com.paloaltonetworks.gp.pangpa.plist
-    launchctl kickstart -k gui/"${USER_ID}"/com.paloaltonetworks.gp.pangpa
+    for agent in "${AGENTS[@]}"; do
+      launchctl enable "${DOMAIN}/${LABEL_PREFIX}.${agent}"
+      launchctl bootstrap "${DOMAIN}" "/Library/LaunchAgents/${LABEL_PREFIX}.${agent}.plist" 2>/dev/null || true
+      launchctl kickstart -k "${DOMAIN}/${LABEL_PREFIX}.${agent}"
+    done
     echo -e "\033[32mGlobalProtect enabled.\033[0m"
     ;;
   *)
