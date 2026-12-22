@@ -39,6 +39,12 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/scripts/statusline.sh",
+    "refreshInterval": 1,
+    "hideVimModeIndicator": true
+  },
   "enabledPlugins": {
     "worktrunk@worktrunk": true
   },
@@ -54,11 +60,6 @@
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "editorMode": "vim",
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/scripts/statusline.sh",
-    "refreshInterval": 1,
-    "hideVimModeIndicator": true
-  },
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "theme": "auto"
 }
