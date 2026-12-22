@@ -8,6 +8,14 @@ return {
     "lewis6991/gitsigns.nvim",
     config = config.gitsigns,
   },
+  {
+    "esmuellert/codediff.nvim",
+    cmd = "CodeDiff",
+    opts = {
+      diff = { layout = "inline" },
+      explorer = { view_mode = "tree" },
+    },
+  },
   { "christoomey/vim-tmux-navigator" },
   { "tpope/vim-obsession" },
   { "tpope/vim-vinegar" },

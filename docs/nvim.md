@@ -112,6 +112,8 @@ vim.keymap.set({ "n", "x" }, "x", '"dx')
   - use `<leader>g3` for `:diffget //3`, usually `theirs`
   - use `<leader>gp` for `:diffput`
   - use `<leader>ga` for `:Git add %` once the file is resolved
+- Review a whole branch inside Neovim (file list plus diffs):
+  - `<leader>gV` or `:CodeDiff master...`; see [`codediff.nvim`](#git-and-workflow)
 - Useful fallback inside Neovim:
   - `:Gvdiffsplit` or `<leader>gd`
 
@@ -183,6 +185,26 @@ vim.keymap.set({ "n", "x" }, "x", '"dx')
     - `<leader>g3`: runs `:diffget //3` and takes the right side during a conflict
     - `<leader>gp`: runs `:diffput` and pushes the current diff changes to the other pane
     - `<leader>ga`: runs `:Git add %` and stages the current file
+- `codediff.nvim`
+  - docs: [github.com/esmuellert/codediff.nvim](https://github.com/esmuellert/codediff.nvim)
+  - VS Code-style review workspace: a changed-file explorer plus inline (default) or side-by-side diffs with character-level highlighting.
+  - The explorer auto-refreshes, so it can stay open in a tab while Claude Code edits files.
+  - The explorer opens as a directory tree; `i` toggles between tree and flat list.
+  - Example Commands:
+    - `:CodeDiff` reviews uncommitted changes
+    - `:CodeDiff master...` reviews the branch: merge base with `master` vs the working tree
+    - `:CodeDiff main HEAD` compares two revisions
+    - `:CodeDiff pr 512` reviews a pull request
+  - Custom Keymaps:
+    - `<leader>gv`: runs `:CodeDiff` and reviews uncommitted changes
+    - `<leader>gV`: runs `:CodeDiff <default>...` and reviews the current branch against the default branch from `origin/HEAD`, including uncommitted edits
+  - Inside the diff view:
+    - `]f` / `[f` move between files, `]c` / `[c` between hunks
+    - `t` toggles between the default inline (delta-style unified) layout and side-by-side
+    - `<leader>b` hides or shows the file explorer, `<leader>e` focuses it
+    - `-` stages or unstages the current file
+    - `<leader>hs` / `<leader>hu` / `<leader>hr` stage, unstage, or discard the hunk under the cursor
+    - `g?` shows all keymaps, `q` closes the view
 - `gitsigns.nvim`
   - docs: [github.com/lewis6991/gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
   - Shows added, changed, deleted, and untracked lines in the sign column for tracked files.
