@@ -45,7 +45,7 @@
     fnm
     gcc
     gh
-    gnupg
+    gnupg_25_experimental
     go
     # hadolint  # broken: spdx fails to build against current nixpkgs (Cabal-syntax bounds)
     google-cloud-sdk
